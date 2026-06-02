@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solana Wallet Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">◎</span>
+                <h1>Solana Wallet Monitor</h1>
+            </div>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot"></span>
+                <span class="status-text">Offline</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Wallet Connection Section -->
+            <section class="card wallet-section">
+                <h2 class="section-title">Wallet Connection</h2>
+                <div class="input-group">
+                    <label for="walletAddress">Solana Address</label>
+                    <input 
+                        type="text" 
+                        id="walletAddress" 
+                        placeholder="Enter wallet address (e.g., Fq9tKBb7eJVJ59sCL6RdafvfHtefGwB4T6roQFd4Cvqm)"
+                        maxlength="44"
+                    >
+                    <div class="validation-msg" id="addressValidation"></div>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary" id="connectBtn">
+                        <span class="btn-icon">🔗</span>
+                        Connect
+                    </button>
+                    <button class="btn btn-secondary" id="generateBtn">
+                        <span class="btn-icon">🎲</span>
+                        Generate New
+                    </button>
+                </div>
+            </section>
+
+            <!-- Balance Display Section -->
+            <section class="card balance-section">
+                <h2 class="section-title">Wallet Balance</h2>
+                <div class="balance-display">
+                    <div class="balance-item primary">
+                        <span class="balance-label">Complete Balance</span>
+                        <div class="balance-value-wrapper">
+                            <input 
+                                type="text" 
+                                id="balanceOverride" 
+                                class="balance-value-input"
+                                value="0.000000000"
+                                placeholder="0.000000000"
+                            >
+                            <span class="balance-symbol">SOL</span>
+                        </div>
+                    </div>
+                    <div class="balance-item">
+                        <span class="balance-label">USD Equivalent</span>
+                        <span class="balance-value usd" id="usdValue">$0.00</span>
+                    </div>
+                    <div class="balance-item">
+                        <span class="balance-label">Lamports</span>
+                        <span class="balance-value" id="lamportValue">0</span>
+                    </div>
+                </div>
+                <div class="last-update">
+                    Last updated: <span id="lastUpdateTime">--</span>
+                </div>
+            </section>
+
+<!-- Trading Mode Section -->
+            <section class="card mode-section">
+                <h2 class="section-title">Trading Mode</h2>
+                <div class="mode-toggle">
+                    <div class="mode-option" id="paperMode">
+                        <span class="mode-icon">📝</span>
+                        <span class="mode-label">Paper Trading</span>
+                        <span class="mode-desc">Simulate trades with fake money</span>
+                    </div>
+                    <div class="mode-option active" id="realMode">
+                        <span class="mode-icon">💰</span>
+                        <span class="mode-label">Real Trading</span>
+                        <span class="mode-desc">Execute actual trades on chain</span>
+                    </div>
+                </div>
+                <div class="mode-indicator" id="modeIndicator">
+                    <span class="mode-badge">PAPER MODE</span>
+                </div>
+            </section>
+
+            <!-- Control Panel Section -->
+            <section class="card control-section">
+                <h2 class="section-title">Control Panel</h2>
+                <div class="control-buttons">
+                    <button class="btn btn-success btn-large" id="startBtn">
+                        <span class="btn-icon">▶</span>
+                        Start Monitoring
+                    </button>
+                    <button class="btn btn-danger btn-large" id="stopBtn" disabled>
+                        <span class="btn-icon">■</span>
+                        Stop Monitoring
+                    </button>
+                </div>
+                <div class="controls">
+                    <div class="control-item">
+                        <label for="pollInterval">Poll Interval (seconds)</label>
+                        <input 
+                            type="number" 
+                            id="pollInterval" 
+                            value="10" 
+                            min="5" 
+                            max="60"
+                        >
+                    </div>
+                    <div class="control-item">
+                        <label for="autoRefresh">Auto Refresh</label>
+                        <label class="switch">
+                            <input type="checkbox" id="autoRefresh" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transaction History Section -->
+            <section class="card transactions-section">
+                <h2 class="section-title">Recent Transactions</h2>
+                <div class="transactions-list" id="transactionsList">
+                    <div class="empty-state">
+                        No transactions yet. Connect a wallet to view history.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Logs Section -->
+            <section class="card logs-section">
+                <h2 class="section-title">
+                    Activity Log
+                    <button class="btn btn-small btn-outline" id="clearLogsBtn">Clear</button>
+                </h2>
+                <div class="logs-container" id="logsContainer">
+                    <div class="log-entry info">
+                        <span class="log-time">[System initialized]</span>
+                        <span class="log-message">Ready to connect wallet</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-info">
+                <span>RPC: <span id="rpcUrl">https://api.mainnet-beta.solana.com</span></span>
+                <span class="separator">|</span>
+                <span>Network: Mainnet</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

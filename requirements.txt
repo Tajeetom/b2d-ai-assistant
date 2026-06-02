@@ -1,0 +1,10 @@
+numpy
+pandas
+ib_insync
+python-dotenv
+requests
+aiohttp
+websockets
+solana
+solders
+jupiter-python-sdk
